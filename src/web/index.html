@@ -53,6 +53,7 @@
     --pakwheels: #4d9fec;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   ::selection { background: var(--accent-dim); color: var(--accent); }
   html { scroll-behavior: smooth; }
   body {
@@ -94,7 +95,7 @@
     gap: 8px;
   }
   nav.topbar .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-  nav.topbar .links { display: flex; align-items: center; gap: 20px; }
+  nav.topbar .links { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 20px; }
   nav.topbar .links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
   nav.topbar .links a:hover { color: var(--text); }
   nav.topbar .icon-link { display: flex; color: var(--muted); transition: color 0.15s; }
@@ -322,6 +323,93 @@
   .faq-card h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--text); }
   .faq-card h3:first-child { margin-top: 0; }
   .faq-card p { margin: 0; }
+  .section-lede { margin: -6px 0 16px; }
+  .range-group { display: flex; gap: 6px; }
+
+  /* Price history chart */
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chart-note { color: var(--muted-2); font-size: 0.76rem; }
+  .chart-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .stat { background: var(--panel-2); border: 1px solid var(--border-soft); border-radius: 8px; padding: 8px 12px; min-width: 118px; }
+  .stat-label { display: block; color: var(--muted); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .stat-value { color: var(--text); font-size: 1rem; font-weight: 600; }
+  .stat-value .unit { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+  .stat-value.up { color: #eb6f92; }
+  .stat-value.down { color: #9ccfd8; }
+  .stat-value.flat { color: var(--muted); }
+  .chart-wrap { position: relative; }
+  #price-chart { width: 100%; height: auto; display: block; }
+  #price-chart text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+  #price-chart .chart-grid { stroke: var(--border); stroke-width: 1; }
+  .chart-empty { display: flex; align-items: center; justify-content: center; min-height: 210px; color: var(--muted); font-size: 0.9rem; }
+  .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.8rem; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* Terminal showcase */
+  .terminal-card {
+    background: #0b0d10;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  .terminal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .terminal-dots { display: flex; gap: 6px; }
+  .terminal-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .terminal-dots i:nth-child(1) { background: #eb6f92; }
+  .terminal-dots i:nth-child(2) { background: #f6c177; }
+  .terminal-dots i:nth-child(3) { background: #9ccfd8; }
+  .terminal-title { color: var(--muted); font-size: 0.76rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .terminal-head .copy-btn { margin-left: auto; }
+  .terminal-body {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    background: #0b0d10;
+    color: #e0def4;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+  .terminal-body .t-iris { color: #c4a7e7; }
+  .terminal-body .t-rose { color: #ebbcba; }
+  .terminal-body .t-gold { color: #f6c177; }
+  .terminal-body .t-foam { color: #9ccfd8; }
+  .terminal-body .t-muted { color: #6e6a86; }
+  .terminal-body .t-subtle { color: #908caa; }
+  .terminal-body .t-text { color: #e0def4; }
+  .terminal-body .t-prompt { color: #31748f; }
+  .terminal-body .t-logo {
+    display: inline-block;
+    margin: 4px 0 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 2.7rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    background: linear-gradient(90deg, #c4a7e7, #ebbcba 42%, #f6c177 68%, #9ccfd8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .cli-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 14px; }
+  .cli-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .cli-item code { display: block; color: var(--accent); font-size: 0.8rem; white-space: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .cli-item p { margin: 6px 0 0; color: var(--muted); font-size: 0.78rem; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
@@ -423,7 +511,9 @@
     <a href="#" class="brand"><span class="dot"></span>fuel.kashifkhan.dev</a>
     <div class="links">
       <a href="#prices">Prices</a>
+      <a href="#history">History</a>
       <a href="#docs">API docs</a>
+      <a href="#terminal">Terminal</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/KashifKhn/fuel-api" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub repository">
@@ -473,6 +563,30 @@
       </div>
     </div>
     <p class="row-count" id="row-count"></p>
+  </section>
+
+  <section id="history">
+    <div class="section-head">
+      <h2>Price history</h2>
+      <div class="range-group" id="range-chips">
+        <span class="chip active" data-days="30">30d</span>
+        <span class="chip" data-days="90">90d</span>
+        <span class="chip" data-days="365">1y</span>
+      </div>
+    </div>
+    <p class="muted section-lede">Daily latest price per source, straight from <code>/api/history</code>. Watch how OGRA's biweekly revisions move each product.</p>
+    <div class="chart-card">
+      <div class="chart-toolbar">
+        <div class="chip-group" id="product-chips"></div>
+        <span class="chart-note" id="chart-note">Daily latest · PKR</span>
+      </div>
+      <div class="chart-stats" id="chart-stats"></div>
+      <div class="chart-wrap">
+        <svg id="price-chart" viewBox="0 0 760 300" role="img" aria-label="Fuel price history chart"></svg>
+        <div class="chart-empty" id="chart-empty" hidden>Loading history…</div>
+      </div>
+      <div class="chart-legend" id="chart-legend"></div>
+    </div>
   </section>
 
   <section id="docs">
@@ -542,7 +656,7 @@
 
     <div class="endpoint">
       <div class="endpoint-head"><span class="method">GET</span><code class="path">/api/history?product=petrol&days=30</code></div>
-      <p class="muted">Historical snapshots. <code>product</code> and <code>source</code> are optional filters; <code>days</code> defaults to 30, max 365.</p>
+      <p class="muted">Historical snapshots. <code>product</code> and <code>source</code> are optional filters; <code>days</code> defaults to 30, max 365. Add <code>interval=day</code> for one price per source/product/day (chart-friendly).</p>
       <div class="tabs">
         <button class="tab-btn active" data-tab="curl">cURL</button>
         <button class="tab-btn" data-tab="response">Response</button>
@@ -599,6 +713,35 @@
 
     <div class="info-card">
       <p><strong style="color: var(--text);">Rate limits:</strong> ~60 requests/minute per IP, with a small burst allowance. Exceeding it returns <code>429</code> with a <code>Retry-After</code> header. Please cache responses client-side — prices only change a few times a month.</p>
+    </div>
+  </section>
+
+  <section id="terminal">
+    <h2>Terminal fans</h2>
+    <p class="muted section-lede">Prefer the shell? Get a live, Rosé Pine–colored price summary without opening a browser. Works over plain HTTP or HTTPS.</p>
+    <div class="terminal-card">
+      <div class="terminal-head">
+        <span class="terminal-dots"><i></i><i></i><i></i></span>
+        <span class="terminal-title">~ · fuel.kashifkhan.dev</span>
+        <button class="copy-btn" data-copy="curl fuel.kashifkhan.dev">Copy</button>
+      </div>
+      <pre class="terminal-body"><span class="t-prompt">$</span> curl fuel.kashifkhan.dev
+
+<span class="t-logo">FUEL</span>
+<span class="t-text">Pakistan Fuel Price API</span> <span class="t-muted">· free · no API key</span>
+
+<span class="t-subtle">  PRODUCT        SOURCE      CITY        PRICE      UNIT</span>
+<span class="t-text">  petrol         pso         —           </span><span class="t-gold">313.00</span><span class="t-muted">     litre</span>
+<span class="t-text">  hsd            pakwheels   —           </span><span class="t-gold">341.00</span><span class="t-muted">     litre</span>
+<span class="t-text">  lpg            pso         —           </span><span class="t-gold">478.51</span><span class="t-muted">     kg</span>
+
+<span class="t-foam">  fuel.kashifkhan.dev</span> <span class="t-muted">· ?format=html · ?color=0</span></pre>
+    </div>
+    <div class="cli-grid">
+      <div class="cli-item"><code>curl fuel.kashifkhan.dev/api/prices</code><p>Latest prices as JSON.</p></div>
+      <div class="cli-item"><code>curl "fuel.kashifkhan.dev/api/history?product=hsd&amp;days=90"</code><p>90 days of history.</p></div>
+      <div class="cli-item"><code>curl fuel.kashifkhan.dev/llms.txt</code><p>Compact API map for AI agents.</p></div>
+      <div class="cli-item"><code>curl "fuel.kashifkhan.dev/?color=0"</code><p>Plain text, no ANSI colors.</p></div>
     </div>
   </section>
 
@@ -830,6 +973,175 @@
     copyDocsBtn.classList.add("copied");
     setTimeout(() => { copyDocsBtn.innerHTML = original; copyDocsBtn.classList.remove("copied"); }, 1500);
   });
+
+  // ── Price history chart ────────────────────────────────────────────────
+  const chartSvg = document.getElementById("price-chart");
+  const chartEmpty = document.getElementById("chart-empty");
+  const chartStats = document.getElementById("chart-stats");
+  const chartLegend = document.getElementById("chart-legend");
+  const productChipsEl = document.getElementById("product-chips");
+  const rangeChipsEl = document.getElementById("range-chips");
+  const chartNote = document.getElementById("chart-note");
+
+  const CHART_COLORS = { pso: "#f6c453", shell: "#9ccfd8", pakwheels: "#4d9fec" };
+  const PRODUCT_ORDER = ["petrol", "hsd", "lsd", "kerosene", "lpg", "octane_plus"];
+  const availableProducts = [...new Set(allPrices.map((p) => p.product))].sort((a, b) => {
+    const ai = PRODUCT_ORDER.indexOf(a);
+    const bi = PRODUCT_ORDER.indexOf(b);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.localeCompare(b);
+  });
+
+  let historyProduct = availableProducts.includes("petrol") ? "petrol" : availableProducts[0] || null;
+  let historyDays = 30;
+  const historyCache = new Map();
+
+  function renderProductChips() {
+    productChipsEl.innerHTML = availableProducts
+      .map((p) => `<span class="chip${p === historyProduct ? " active" : ""}" data-product="${p}">${productLabels[p] ?? p}</span>`)
+      .join("");
+  }
+
+  async function fetchHistory(product, days) {
+    const key = `${product}|${days}`;
+    if (historyCache.has(key)) return historyCache.get(key);
+    const res = await fetch(`/api/history?product=${encodeURIComponent(product)}&days=${days}&interval=day`);
+    if (!res.ok) throw new Error(`history request failed: ${res.status}`);
+    const data = await res.json();
+    const prices = data.prices || [];
+    historyCache.set(key, prices);
+    return prices;
+  }
+
+  function drawChart(prices) {
+    const series = new Map();
+    for (const p of prices) {
+      const t = new Date(p.scraped_at).getTime();
+      const price = Number(p.price_pkr);
+      if (!Number.isFinite(t) || !Number.isFinite(price)) continue;
+      if (!series.has(p.source)) series.set(p.source, []);
+      series.get(p.source).push({ t, price, unit: p.unit });
+    }
+    for (const points of series.values()) points.sort((a, b) => a.t - b.t);
+
+    const allPoints = [...series.values()].flat();
+    if (allPoints.length === 0) {
+      chartSvg.innerHTML = "";
+      chartEmpty.hidden = false;
+      chartEmpty.textContent = "No history for this product yet.";
+      chartStats.innerHTML = "";
+      chartLegend.innerHTML = "";
+      return;
+    }
+    chartEmpty.hidden = true;
+
+    const W = 760;
+    const H = 300;
+    const M = { l: 56, r: 16, t: 16, b: 34 };
+    const times = allPoints.map((p) => p.t);
+    const minT = Math.min(...times);
+    const maxT = Math.max(...times);
+    const priceValues = allPoints.map((p) => p.price);
+    const rawMin = Math.min(...priceValues);
+    const rawMax = Math.max(...priceValues);
+    const padY = Math.max((rawMax - rawMin) * 0.12, 0.5);
+    const minP = rawMin - padY;
+    const maxP = rawMax + padY;
+    const x = (t) => M.l + (maxT === minT ? 0.5 : (t - minT) / (maxT - minT)) * (W - M.l - M.r);
+    const y = (v) => H - M.b - ((v - minP) / (maxP - minP)) * (H - M.t - M.b);
+    const fmtDate = (t) =>
+      new Date(t).toLocaleDateString("en-PK", { timeZone: "Asia/Karachi", day: "2-digit", month: "short" });
+
+    let svg = "";
+    for (let i = 0; i <= 4; i++) {
+      const val = minP + ((maxP - minP) * i) / 4;
+      const yy = y(val);
+      svg += `<line class="chart-grid" x1="${M.l}" y1="${yy.toFixed(1)}" x2="${W - M.r}" y2="${yy.toFixed(1)}" />`;
+      svg += `<text x="${M.l - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end">${val.toFixed(0)}</text>`;
+    }
+    [minT, minT + (maxT - minT) / 2, maxT].forEach((t, i) => {
+      const anchor = i === 0 ? "start" : i === 2 ? "end" : "middle";
+      svg += `<text x="${x(t).toFixed(1)}" y="${H - 10}" text-anchor="${anchor}">${fmtDate(t)}</text>`;
+    });
+
+    for (const [source, points] of series) {
+      const color = CHART_COLORS[source] ?? "#a78bfa";
+      if (points.length === 1) {
+        svg += `<circle cx="${x(points[0].t).toFixed(1)}" cy="${y(points[0].price).toFixed(1)}" r="3.5" fill="${color}" />`;
+      } else {
+        const d = points
+          .map((p, i) => `${i === 0 ? "M" : "L"}${x(p.t).toFixed(1)},${y(p.price).toFixed(1)}`)
+          .join(" ");
+        svg += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" />`;
+      }
+      if (points.length <= 40) {
+        for (const p of points) {
+          svg += `<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.price).toFixed(1)}" r="2.4" fill="${color}"><title>${sourceLabels[source] ?? source} · ${fmtDate(p.t)} · Rs. ${p.price.toFixed(2)}</title></circle>`;
+        }
+      }
+    }
+    chartSvg.innerHTML = svg;
+
+    chartLegend.innerHTML = [...series.keys()]
+      .map(
+        (s) =>
+          `<span class="legend-item"><span class="legend-dot" style="background:${CHART_COLORS[s] ?? "#a78bfa"}"></span>${sourceLabels[s] ?? s}</span>`,
+      )
+      .join("");
+
+    const [primarySource, primaryPoints] = [...series.entries()].sort(
+      (a, b) => b[1][b[1].length - 1].t - a[1][a[1].length - 1].t,
+    )[0];
+    const latest = primaryPoints[primaryPoints.length - 1];
+    const first = primaryPoints[0];
+    const delta = latest.price - first.price;
+    const pct = first.price ? (delta / first.price) * 100 : 0;
+    const cls = Math.abs(delta) < 0.01 ? "flat" : delta > 0 ? "up" : "down";
+    const unit = latest.unit === "kg" ? "/kg" : "/L";
+
+    chartStats.innerHTML = `
+      <div class="stat"><span class="stat-label">Latest</span><span class="stat-value">Rs. ${latest.price.toFixed(2)}<span class="unit">${unit}</span></span></div>
+      <div class="stat"><span class="stat-label">Change · ${historyDays}d</span><span class="stat-value ${cls}">${delta >= 0 ? "+" : "−"}Rs. ${Math.abs(delta).toFixed(2)} (${Math.abs(pct).toFixed(1)}%)</span></div>
+      <div class="stat"><span class="stat-label">Low / High</span><span class="stat-value">${rawMin.toFixed(2)} – ${rawMax.toFixed(2)}</span></div>
+    `;
+    chartNote.textContent = `${sourceLabels[primarySource] ?? primarySource} daily latest · ${allPoints.length} points`;
+  }
+
+  async function loadChart() {
+    if (!historyProduct) return;
+    chartEmpty.hidden = false;
+    chartEmpty.textContent = "Loading history…";
+    chartSvg.innerHTML = "";
+    try {
+      drawChart(await fetchHistory(historyProduct, historyDays));
+    } catch (err) {
+      chartEmpty.hidden = false;
+      chartEmpty.textContent = "Could not load history right now.";
+      console.error(err);
+    }
+  }
+
+  if (availableProducts.length) {
+    renderProductChips();
+    productChipsEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      historyProduct = chip.dataset.product;
+      renderProductChips();
+      loadChart();
+    });
+    rangeChipsEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      rangeChipsEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      historyDays = Number(chip.dataset.days);
+      loadChart();
+    });
+    loadChart();
+  } else {
+    chartEmpty.hidden = false;
+    chartEmpty.textContent = "No data yet — the first scrape hasn't run.";
+  }
 </script>
 </body>
 </html>
