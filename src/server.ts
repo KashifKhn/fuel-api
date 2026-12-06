@@ -39,7 +39,7 @@ app.get("/", async (c) => {
     c.header("Content-Type", "text/plain; charset=utf-8");
     c.header("Vary", "Accept, User-Agent");
     c.header("Cache-Control", "public, max-age=60");
-    return c.body(renderTerminalPage(rows, lastRun, SITE_URL));
+    return c.body(renderTerminalPage(rows, lastRun, SITE_URL, c.req.query("color") !== "0"));
   }
 
   let template = await readFile(new URL("./web/index.html", import.meta.url), "utf-8");
