@@ -1,0 +1,22 @@
+[Unit]
+Description=fuel-api - Pakistan fuel price API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/fuel-api
+EnvironmentFile=/home/ubuntu/fuel-api/.env
+ExecStart=/home/ubuntu/.bun/bin/bun run src/server.ts
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

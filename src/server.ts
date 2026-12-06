@@ -54,5 +54,8 @@ initSchema()
 
 export default {
   port,
+  // Bind to loopback by default so the app is only reachable through nginx.
+  // Set HOST=0.0.0.0 if you need direct access (e.g. a container platform).
+  hostname: process.env.HOST ?? "127.0.0.1",
   fetch: app.fetch,
 };
