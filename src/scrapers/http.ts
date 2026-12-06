@@ -13,7 +13,7 @@
  */
 
 const USER_AGENT =
-  "fuel-api-bot/1.0 (+https://fuel.trackmate.page; contact via GitHub issues - polite scraper, low frequency, see README)";
+  "fuel-api-bot/1.0 (+https://fuel.kashifkhan.dev; contact via GitHub issues - polite scraper, low frequency, see README)";
 
 export class ScrapeError extends Error {
   constructor(

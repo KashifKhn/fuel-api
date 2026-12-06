@@ -12,7 +12,7 @@ showing current prices and live docs.
 [![Last commit](https://img.shields.io/github/last-commit/KashifKhn/fuel-api)](https://github.com/KashifKhn/fuel-api/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
-**Live:** [fuel.trackmate.page](https://fuel.trackmate.page) · **API base:** `https://fuel.trackmate.page/api`
+**Live:** [fuel.kashifkhan.dev](https://fuel.kashifkhan.dev) · **API base:** `https://fuel.kashifkhan.dev/api`
 
 ---
 
@@ -41,7 +41,7 @@ historical prices with a single `curl`.
 No install, no key — just call it:
 
 ```bash
-curl https://fuel.trackmate.page/api/prices
+curl https://fuel.kashifkhan.dev/api/prices
 ```
 
 ```json
@@ -72,7 +72,7 @@ curl https://fuel.trackmate.page/api/prices
 
 ## API reference
 
-Base URL: `https://fuel.trackmate.page/api`. Public, no API key needed.
+Base URL: `https://fuel.kashifkhan.dev/api`. Public, no API key needed.
 The live docs page (`/`) has the same reference with copy-pasteable examples
 and a **"Copy docs for AI"** button if you want to hand this whole reference
 to an LLM/agent.
@@ -82,7 +82,7 @@ to an LLM/agent.
 Latest known price for every source/product/city combination.
 
 ```bash
-curl https://fuel.trackmate.page/api/prices
+curl https://fuel.kashifkhan.dev/api/prices
 ```
 
 | Status | Meaning                                              |
@@ -95,7 +95,7 @@ curl https://fuel.trackmate.page/api/prices
 Latest prices from one source only. `:source` is one of `pso`, `shell`, `pakwheels`.
 
 ```bash
-curl https://fuel.trackmate.page/api/prices/pso
+curl https://fuel.kashifkhan.dev/api/prices/pso
 ```
 
 ```json
@@ -136,7 +136,7 @@ Historical snapshots. `product` and `source` are optional filters; `days`
 defaults to 30, max 365.
 
 ```bash
-curl "https://fuel.trackmate.page/api/history?product=hsd&days=90"
+curl "https://fuel.kashifkhan.dev/api/history?product=hsd&days=90"
 ```
 
 ```json
@@ -179,7 +179,7 @@ for monitoring: if a source sits in `failed_sources` for more than a day or
 two, its page probably changed shape and the scraper needs a fix.
 
 ```bash
-curl https://fuel.trackmate.page/api/health
+curl https://fuel.kashifkhan.dev/api/health
 ```
 
 ```json
@@ -206,8 +206,8 @@ response includes a `Retry-After` header (seconds) plus `X-RateLimit-Limit`
 and `X-RateLimit-Remaining`. Please cache responses client-side — prices only
 change a few times a month.
 
-This lives in-process, so it resets on deploy and is per-dyno if this ever
-scales beyond one web dyno; fine for a single-dyno deployment.
+This lives in-process, so it resets on restart and is per-instance if this
+ever scales beyond one process; fine for a single-instance deployment.
 
 `POST /api/admin/refresh` is a separate, non-public endpoint protected by an
 `x-admin-secret` header — used to force an immediate re-scrape right after a
@@ -234,7 +234,7 @@ src/
     index.html      # the one public page (prices + docs)
   server.ts         # app entrypoint
 scripts/
-  scrape-once.ts    # entrypoint for Heroku Scheduler (or any cron)
+  scrape-once.ts    # entrypoint for the cron/scheduler scrape job
 ```
 
 **Stack:** [Bun](https://bun.sh) + TypeScript, [Hono](https://hono.dev),

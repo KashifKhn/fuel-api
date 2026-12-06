@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>fuel.trackmate.page — Pakistan Fuel Price API</title>
+<title>fuel.kashifkhan.dev — Pakistan Fuel Price API</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0f'/%3E%3Cpath d='M9 26V10a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16' stroke='%23a78bfa' stroke-width='2' fill='none'/%3E%3Cpath d='M9 16h10' stroke='%23a78bfa' stroke-width='2'/%3E%3Cpath d='M19 12l3.2 2.2a2 2 0 0 1 .8 1.6V22a1.8 1.8 0 0 0 3.6 0v-5' stroke='%23a78bfa' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -310,7 +310,7 @@
 
 <nav class="topbar">
   <div class="inner">
-    <a href="#" class="brand"><span class="dot"></span>fuel.trackmate.page</a>
+    <a href="#" class="brand"><span class="dot"></span>fuel.kashifkhan.dev</a>
     <div class="links">
       <a href="#prices">Prices</a>
       <a href="#docs">API docs</a>
@@ -371,7 +371,7 @@
         Copy docs for AI
       </button>
     </div>
-    <p class="muted" style="margin-bottom: 20px;">Base URL: <code>https://fuel.trackmate.page/api</code>. Public, no API key needed. Rate limited to keep it fair for everyone — see below. Paste "Copy docs for AI" into an LLM/agent to give it full context on this API.</p>
+    <p class="muted" style="margin-bottom: 20px;">Base URL: <code>https://fuel.kashifkhan.dev/api</code>. Public, no API key needed. Rate limited to keep it fair for everyone — see below. Paste "Copy docs for AI" into an LLM/agent to give it full context on this API.</p>
 
     <div class="endpoint">
       <div class="endpoint-head"><span class="method">GET</span><code class="path">/api/prices</code></div>
@@ -381,8 +381,8 @@
         <button class="tab-btn" data-tab="response">Response</button>
       </div>
       <div class="snippet tab-panel" data-panel="curl">
-        <pre>curl https://fuel.trackmate.page/api/prices</pre>
-        <button class="copy-btn" data-copy="curl https://fuel.trackmate.page/api/prices">Copy</button>
+        <pre>curl https://fuel.kashifkhan.dev/api/prices</pre>
+        <button class="copy-btn" data-copy="curl https://fuel.kashifkhan.dev/api/prices">Copy</button>
       </div>
       <div class="snippet tab-panel" data-panel="response" hidden>
         <pre>{
@@ -408,8 +408,8 @@
         <button class="tab-btn" data-tab="response">Response</button>
       </div>
       <div class="snippet tab-panel" data-panel="curl">
-        <pre>curl https://fuel.trackmate.page/api/prices/pso</pre>
-        <button class="copy-btn" data-copy="curl https://fuel.trackmate.page/api/prices/pso">Copy</button>
+        <pre>curl https://fuel.kashifkhan.dev/api/prices/pso</pre>
+        <button class="copy-btn" data-copy="curl https://fuel.kashifkhan.dev/api/prices/pso">Copy</button>
       </div>
       <div class="snippet tab-panel" data-panel="response" hidden>
         <pre>{
@@ -436,8 +436,8 @@
         <button class="tab-btn" data-tab="response">Response</button>
       </div>
       <div class="snippet tab-panel" data-panel="curl">
-        <pre>curl "https://fuel.trackmate.page/api/history?product=hsd&days=90"</pre>
-        <button class="copy-btn" data-copy='curl "https://fuel.trackmate.page/api/history?product=hsd&days=90"'>Copy</button>
+        <pre>curl "https://fuel.kashifkhan.dev/api/history?product=hsd&days=90"</pre>
+        <button class="copy-btn" data-copy='curl "https://fuel.kashifkhan.dev/api/history?product=hsd&days=90"'>Copy</button>
       </div>
       <div class="snippet tab-panel" data-panel="response" hidden>
         <pre>{
@@ -465,8 +465,8 @@
         <button class="tab-btn" data-tab="response">Response</button>
       </div>
       <div class="snippet tab-panel" data-panel="curl">
-        <pre>curl https://fuel.trackmate.page/api/health</pre>
-        <button class="copy-btn" data-copy="curl https://fuel.trackmate.page/api/health">Copy</button>
+        <pre>curl https://fuel.kashifkhan.dev/api/health</pre>
+        <button class="copy-btn" data-copy="curl https://fuel.kashifkhan.dev/api/health">Copy</button>
       </div>
       <div class="snippet tab-panel" data-panel="response" hidden>
         <pre>{
@@ -505,7 +505,7 @@
     </div>
   </section>
 
-  <footer>fuel.trackmate.page · part of the TrackMate project</footer>
+  <footer>fuel.kashifkhan.dev · open source fuel price API</footer>
 </div>
 
 <script>
@@ -665,8 +665,8 @@
   // Built straight from the rendered DOM (not a hand-maintained duplicate string),
   // so it can't drift from what's actually documented on the page.
   function buildDocsMarkdown() {
-    const baseUrl = "https://fuel.trackmate.page/api";
-    let md = `# fuel.trackmate.page API\n\nFree, public API for fuel prices in Pakistan (PSO, Shell, PakWheels). Unofficial, no API key needed.\n\nBase URL: ${baseUrl}\n\n`;
+    const baseUrl = "https://fuel.kashifkhan.dev/api";
+    let md = `# fuel.kashifkhan.dev API\n\nFree, public API for fuel prices in Pakistan (PSO, Shell, PakWheels). Unofficial, no API key needed.\n\nBase URL: ${baseUrl}\n\n`;
 
     document.querySelectorAll(".endpoint").forEach((endpoint) => {
       const method = endpoint.querySelector(".method")?.textContent.trim();
