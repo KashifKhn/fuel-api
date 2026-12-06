@@ -6,6 +6,9 @@ import { initSchema, getLastScrapeRun, getLatestPrices, logApiRequest } from "./
 
 const app = new Hono();
 
+// Canonical public origin, used for robots/sitemap/canonical metadata.
+const SITE_URL = (process.env.PUBLIC_URL ?? "https://fuel.kashifkhan.dev").replace(/\/$/, "");
+
 // Rate limit: 30 requests burst, refilling at 1/sec (≈60/min sustained).
 // Generous enough for normal use/dev poking, tight enough to blunt scraping-of-the-scraper.
 app.use("/api/*", rateLimiter({ capacity: 30, refillPerSecond: 1 }));
@@ -39,6 +42,29 @@ app.get("/", async (c) => {
         : "not yet run",
     );
   return c.html(html);
+});
+
+// SEO discovery files. JSON API responses are not meant to be indexed, but the
+// landing page is; admin endpoints are kept out of crawlers' reach.
+app.get("/robots.txt", (c) => {
+  c.header("Cache-Control", "public, max-age=3600");
+  return c.text(`User-agent: *\nAllow: /\nDisallow: /api/admin/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+});
+
+app.get("/sitemap.xml", (c) => {
+  return c.body(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE_URL}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`,
+    200,
+    { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+  );
+});
+
+// Social preview image (Open Graph / Twitter cards).
+app.get("/og.png", async (c) => {
+  const img = await readFile(new URL("./web/og.png", import.meta.url));
+  return new Response(img, {
+    headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" },
+  });
 });
 
 const port = Number.parseInt(process.env.PORT ?? "3000", 10);
