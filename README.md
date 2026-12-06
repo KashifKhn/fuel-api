@@ -44,6 +44,10 @@ No install, no key — just call it:
 curl https://fuel.kashifkhan.dev/api/prices
 ```
 
+Terminal fan? `curl https://fuel.kashifkhan.dev` prints a text-mode summary of
+current prices and endpoints (browsers get the HTML page automatically; add
+`?format=html` to force it, or `?format=text` from a browser).
+
 ```json
 {
   "count": 2,
