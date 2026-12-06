@@ -117,7 +117,7 @@ app.get("/llms.txt", (c) => {
 ## Endpoints
 - \`GET ${SITE_URL}/api/prices\` — latest price per source/product/city
 - \`GET ${SITE_URL}/api/prices/:source\` — latest from \`pso\`, \`shell\` or \`pakwheels\`
-- \`GET ${SITE_URL}/api/history?product=&source=&days=\` — history (days default 30, max 365)
+- \`GET ${SITE_URL}/api/history?product=&source=&days=&interval=\` — history (days default 30, max 365; \`interval=day\` for daily points)
 - \`GET ${SITE_URL}/api/health\` — last scrape time and failed sources
 
 ## Attributes

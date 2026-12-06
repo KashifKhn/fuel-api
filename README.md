@@ -138,7 +138,8 @@ curl https://fuel.kashifkhan.dev/api/prices/pso
 ### `GET /api/history?product=petrol&days=30`
 
 Historical snapshots. `product` and `source` are optional filters; `days`
-defaults to 30, max 365.
+defaults to 30, max 365. Add `interval=day` to get one price per
+source/product/day (smaller payload, great for charts).
 
 ```bash
 curl "https://fuel.kashifkhan.dev/api/history?product=hsd&days=90"

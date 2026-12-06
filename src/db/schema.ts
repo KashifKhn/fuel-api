@@ -137,7 +137,12 @@ export async function getLastScrapeRun() {
   return result.rows[0] ?? null;
 }
 
-export async function getHistory(params: { product?: string; source?: Source; days: number }) {
+export async function getHistory(params: {
+  product?: string;
+  source?: Source;
+  days: number;
+  interval?: "raw" | "day";
+}) {
   const since = new Date(Date.now() - params.days * 24 * 60 * 60 * 1000).toISOString();
   const conditions = ["scraped_at >= ?"];
   const args: (string | number)[] = [since];
@@ -151,8 +156,30 @@ export async function getHistory(params: { product?: string; source?: Source; da
     args.push(params.source);
   }
 
+  const where = conditions.join(" AND ");
+
+  // For charting we only need one price per source/product/day; group in SQL so
+  // the payload stays small (e.g. 90 days ≈ a few hundred rows vs. thousands).
+  if (params.interval === "day") {
+    const result = await db.execute({
+      sql: `WITH ranked AS (
+              SELECT *,
+                     substr(scraped_at, 1, 10) AS day,
+                     ROW_NUMBER() OVER (
+                       PARTITION BY source, product, substr(scraped_at, 1, 10)
+                       ORDER BY scraped_at DESC, id DESC
+                     ) AS rn
+              FROM prices
+              WHERE ${where}
+            )
+            SELECT * FROM ranked WHERE rn = 1 ORDER BY scraped_at ASC`,
+      args,
+    });
+    return result.rows;
+  }
+
   const result = await db.execute({
-    sql: `SELECT * FROM prices WHERE ${conditions.join(" AND ")} ORDER BY scraped_at ASC`,
+    sql: `SELECT * FROM prices WHERE ${where} ORDER BY scraped_at ASC`,
     args,
   });
   return result.rows;

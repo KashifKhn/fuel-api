@@ -82,13 +82,14 @@ api.get("/history", async (c) => {
   const product = c.req.query("product");
   const source = c.req.query("source") as Source | undefined;
   const days = Math.min(Number.parseInt(c.req.query("days") ?? "30", 10) || 30, 365);
+  const interval = c.req.query("interval") === "day" ? "day" : "raw";
 
   if (source && !VALID_SOURCES.includes(source)) {
     return c.json({ error: "invalid_source", valid_sources: VALID_SOURCES }, 400);
   }
 
-  const rows = await getHistory({ product, source, days });
-  return c.json({ count: rows.length, days, prices: rowsToPrices(rows) });
+  const rows = await getHistory({ product, source, days, interval });
+  return c.json({ count: rows.length, days, interval, prices: rowsToPrices(rows) });
 });
 
 // Manual refresh, protected by a shared secret. Not rate-limited the same way
