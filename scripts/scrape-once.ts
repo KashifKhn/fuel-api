@@ -1,11 +1,9 @@
 /**
- * Entry point for the Heroku Scheduler job (or any cron).
- * Run this every 3-6 hours: `bun run scripts/scrape-once.ts`
+ * Entry point for the periodic scrape job (VPS cron / systemd timer / any
+ * scheduler). Run this every 3-6 hours: `bun run scripts/scrape-once.ts`
  *
- * We use Scheduler instead of an in-process cron/interval because eco/basic
- * Heroku dynos sleep after 30 min without web traffic — a setInterval inside
- * the web dyno would just stop firing while asleep. Scheduler spins up a
- * one-off dyno, runs this script, and exits, regardless of web dyno state.
+ * We run it out-of-process instead of an in-process setInterval so the web
+ * server stays stateless and a scrape crash can't take the API down.
  */
 import { initSchema, saveScrapeResults, recordScrapeRun } from "../src/db/schema";
 import { runAllScrapers } from "../src/scrapers";
@@ -28,7 +26,7 @@ async function main() {
 
   console.log(`[scrape] saved ${summary.prices.length} price rows`);
 
-  // Non-zero exit if EVERY source failed, so Heroku Scheduler logs show
+  // Non-zero exit if EVERY source failed, so the scheduler logs show
   // a clear failure signal (rather than a silently "successful" no-op run).
   if (summary.ok.length === 0) {
     console.error("[scrape] all sources failed this run");
