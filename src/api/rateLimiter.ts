@@ -4,8 +4,8 @@ import type { Context, Next } from "hono";
  * Simple in-memory token bucket, per IP.
  *
  * Known limitation (fine at current scale, worth remembering later): this
- * state lives in the process, so it's per-dyno. If you ever scale to more
- * than one web dyno, a client could get up to N x the limit by hitting
+ * state lives in the process, so it's per-instance. If you ever scale to more
+ * than one web instance, a client could get up to N x the limit by hitting
  * different instances. Fix at that point would be a shared store (Redis/Turso).
  */
 
@@ -26,11 +26,16 @@ export interface RateLimitOptions {
 }
 
 function getClientKey(c: Context): string {
-  // Trust standard proxy headers (Heroku router sets X-Forwarded-For).
-  // Take the first IP in the chain (the original client).
+  // nginx sets X-Real-IP from $remote_addr (after applying Cloudflare's
+  // real_ip trust list), and the app only binds to loopback, so the client
+  // cannot spoof it by sending its own X-Forwarded-For/X-Real-IP headers.
+  const realIp = c.req.header("x-real-ip");
+  if (realIp) return realIp.trim();
+
+  // Fallback for other proxies (e.g. a container platform's router).
   const forwarded = c.req.header("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
-  return "unknown"; // shouldn't normally happen behind Heroku's router
+  return "unknown";
 }
 
 export function rateLimiter(options: RateLimitOptions) {
