@@ -44,7 +44,7 @@ No install, no key — just call it:
 curl https://fuel.kashifkhan.dev/api/prices
 ```
 
-Terminal fan? `curl https://fuel.kashifkhan.dev` prints a colorful Rosé Pine
+Terminal fan? `curl fuel.kashifkhan.dev` (or `curl https://fuel.kashifkhan.dev`) prints a colorful Rosé Pine
 text-mode summary of current prices and endpoints (browsers get the HTML page
 automatically; add `?format=html` to force it, `?format=text` from a browser,
 or `?color=0` to disable ANSI colors).
