@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { api } from "./api/routes";
 import { rateLimiter } from "./api/rateLimiter";
 import { initSchema, getLastScrapeRun, getLatestPrices, logApiRequest } from "./db/schema";
+import { renderTerminalPage } from "./web/terminal";
 
 const app = new Hono();
 
@@ -23,6 +24,24 @@ app.use("/", async (c, next) => {
 // Single page: current prices + last-updated + API docs, per the brief.
 app.get("/", async (c) => {
   const [rows, lastRun] = await Promise.all([getLatestPrices(), getLastScrapeRun()]);
+
+  // Content negotiation: CLI tools (curl/wget/...) get a text-mode page, while
+  // browsers, search engines and social unfurlers keep getting the HTML page
+  // (so Open Graph previews and SEO still work).
+  const format = c.req.query("format");
+  const ua = c.req.header("user-agent") ?? "";
+  const accept = c.req.header("accept") ?? "";
+  const isTerminal = /curl\/|wget\/|httpie\/|python-requests\/|go-http-client\/|libwww-perl\/|powershell\//i.test(ua);
+  const wantsText =
+    format === "text" || (format !== "html" && isTerminal && !accept.includes("text/html"));
+
+  if (wantsText) {
+    c.header("Content-Type", "text/plain; charset=utf-8");
+    c.header("Vary", "Accept, User-Agent");
+    c.header("Cache-Control", "public, max-age=60");
+    return c.body(renderTerminalPage(rows, lastRun, SITE_URL));
+  }
+
   let template = await readFile(new URL("./web/index.html", import.meta.url), "utf-8");
 
   const lastIso = lastRun ? new Date(lastRun.ran_at as string).toISOString() : new Date().toISOString();
