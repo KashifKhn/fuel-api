@@ -32,6 +32,24 @@ function rowsToPrices(rows: any[]) {
   }));
 }
 
+api.get("/", (c) =>
+  c.json({
+    name: "Pakistan Fuel Price API",
+    description: "Free, unofficial fuel prices for Pakistan from PSO, Shell and PakWheels.",
+    docs: "https://fuel.kashifkhan.dev/",
+    llms: "https://fuel.kashifkhan.dev/llms.txt",
+    endpoints: {
+      latest: "/api/prices",
+      bySource: "/api/prices/{pso|shell|pakwheels}",
+      history: "/api/history?product=&source=&days=",
+      health: "/api/health",
+    },
+    auth: "none",
+    rateLimit: "~60 requests/min per IP",
+    license: "MIT",
+  }),
+);
+
 api.get("/health", async (c) => {
   const lastRun = await getLastScrapeRun();
   return c.json({
