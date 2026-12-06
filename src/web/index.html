@@ -27,6 +27,12 @@
 <meta name="twitter:title" content="Pakistan Fuel Price API — PSO, Shell &amp; PakWheels" />
 <meta name="twitter:description" content="Free, unofficial JSON API for Pakistan fuel prices. No API key needed." />
 <meta name="twitter:image" content="https://fuel.kashifkhan.dev/og.png" />
+<meta name="twitter:image:alt" content="Pakistan fuel prices, as a JSON API — fuel.kashifkhan.dev" />
+<meta name="author" content="Kashif Khan" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:secure_url" content="https://fuel.kashifkhan.dev/og.png" />
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly API summary" />
+<link rel="author" href="https://github.com/KashifKhn" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0f'/%3E%3Cpath d='M9 26V10a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16' stroke='%23a78bfa' stroke-width='2' fill='none'/%3E%3Cpath d='M9 16h10' stroke='%23a78bfa' stroke-width='2'/%3E%3Cpath d='M19 12l3.2 2.2a2 2 0 0 1 .8 1.6V22a1.8 1.8 0 0 0 3.6 0v-5' stroke='%23a78bfa' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -312,6 +318,10 @@
   }
   .info-card p { margin: 0 0 10px; color: var(--muted); }
   .info-card p:last-child { margin-bottom: 0; }
+  .hero .answer { color: var(--muted-2); font-size: 0.95rem; margin: 0 0 18px; max-width: 62ch; }
+  .faq-card h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--text); }
+  .faq-card h3:first-child { margin-top: 0; }
+  .faq-card p { margin: 0; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
@@ -337,9 +347,24 @@
       "@id": "https://fuel.kashifkhan.dev/#website",
       "url": "https://fuel.kashifkhan.dev/",
       "name": "fuel.kashifkhan.dev",
+      "alternateName": "Pakistan Fuel Price API",
       "description": "Free, unofficial JSON API for current and historical Pakistan fuel prices.",
-      "inLanguage": "en",
-      "publisher": { "@type": "Person", "name": "Kashif Khan", "url": "https://github.com/KashifKhn" }
+      "inLanguage": "en-PK",
+      "publisher": { "@type": "Person", "name": "Kashif Khan", "url": "https://github.com/KashifKhn", "sameAs": ["https://github.com/KashifKhn"] }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://fuel.kashifkhan.dev/#webpage",
+      "url": "https://fuel.kashifkhan.dev/",
+      "name": "Pakistan Fuel Price API — PSO, Shell and PakWheels",
+      "description": "Free, unofficial JSON API for current and historical Pakistan fuel prices — petrol, diesel and LPG from PSO, Shell and PakWheels. No API key needed.",
+      "isPartOf": { "@id": "https://fuel.kashifkhan.dev/#website" },
+      "inLanguage": "en-PK",
+      "dateModified": "__LAST_SCRAPE_ISO__",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", ".hero .sub", "#faq h2"]
+      }
     },
     {
       "@type": "WebAPI",
@@ -351,6 +376,41 @@
       "provider": { "@id": "https://fuel.kashifkhan.dev/#website" },
       "isAccessibleForFree": true,
       "termsOfService": "https://github.com/KashifKhn/fuel-api/blob/main/LICENSE"
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://fuel.kashifkhan.dev/#dataset",
+      "name": "Pakistan Fuel Prices",
+      "description": "Current and historical petrol, high-speed diesel, kerosene and LPG prices in Pakistan, aggregated from PSO, Shell and PakWheels.",
+      "url": "https://fuel.kashifkhan.dev/",
+      "license": "https://github.com/KashifKhn/fuel-api/blob/main/LICENSE",
+      "creator": { "@type": "Person", "name": "Kashif Khan", "url": "https://github.com/KashifKhn", "sameAs": ["https://github.com/KashifKhn"] },
+      "isAccessibleForFree": true,
+      "keywords": ["Pakistan fuel prices", "petrol price", "diesel price", "LPG price", "PSO", "Shell", "PakWheels", "OGRA"],
+      "spatialCoverage": { "@type": "Country", "name": "Pakistan" },
+      "temporalCoverage": "2026/..",
+      "variableMeasured": { "@type": "PropertyValue", "name": "Fuel price", "unitText": "PKR per litre" },
+      "dateModified": "__LAST_SCRAPE_ISO__",
+      "distribution": [
+        { "@type": "DataDownload", "name": "Latest prices", "encodingFormat": "application/json", "contentUrl": "https://fuel.kashifkhan.dev/api/prices" },
+        { "@type": "DataDownload", "name": "Price history", "encodingFormat": "application/json", "contentUrl": "https://fuel.kashifkhan.dev/api/history" },
+        { "@type": "DataDownload", "name": "Scraper health", "encodingFormat": "application/json", "contentUrl": "https://fuel.kashifkhan.dev/api/health" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fuel.kashifkhan.dev/#faq",
+      "isPartOf": { "@id": "https://fuel.kashifkhan.dev/#webpage" },
+      "mainEntity": [
+        { "@type": "Question", "name": "What is fuel.kashifkhan.dev?", "acceptedAnswer": { "@type": "Answer", "text": "fuel.kashifkhan.dev is a free, unofficial JSON API that returns current and historical fuel prices in Pakistan — petrol, high-speed diesel, kerosene and LPG — aggregated from PSO, Shell and PakWheels. No API key is required." } },
+        { "@type": "Question", "name": "Is the fuel price API free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The API is free and open source under the MIT license. There is no API key, sign-up or paid tier." } },
+        { "@type": "Question", "name": "How often are prices updated?", "acceptedAnswer": { "@type": "Answer", "text": "The scrapers run roughly every 6 hours. OGRA sets fuel prices on a biweekly cycle, so values usually change only a few times a month. A price hike can be pushed immediately via the admin refresh endpoint." } },
+        { "@type": "Question", "name": "Which fuel products and sources are covered?", "acceptedAnswer": { "@type": "Answer", "text": "Petrol, high-speed diesel (HSD), kerosene, LPG and Octane+ where published. Sources are PSO, Shell Pakistan and PakWheels." } },
+        { "@type": "Question", "name": "What are the API rate limits?", "acceptedAnswer": { "@type": "Answer", "text": "About 60 requests per minute per IP with a 30-request burst. When exceeded, the API returns HTTP 429 with a Retry-After header." } },
+        { "@type": "Question", "name": "How do I get historical fuel prices?", "acceptedAnswer": { "@type": "Answer", "text": "Call GET /api/history with optional product and source filters and a days window (default 30, max 365), for example /api/history?product=hsd&days=90." } },
+        { "@type": "Question", "name": "Where does the data come from, and is it official?", "acceptedAnswer": { "@type": "Answer", "text": "It is scraped from public pages on psopk.com, shell.com.pk and pakwheels.com. It is independent and unofficial — not affiliated with OGRA, PSO, Shell or PakWheels." } },
+        { "@type": "Question", "name": "Can I self-host or contribute?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The project is MIT-licensed at github.com/KashifKhn/fuel-api; issues and pull requests are welcome." } }
+      ]
     }
   ]
 }
@@ -365,6 +425,7 @@
       <a href="#prices">Prices</a>
       <a href="#docs">API docs</a>
       <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/KashifKhn/fuel-api" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub repository">
         <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       </a>
@@ -377,9 +438,10 @@
     <span class="badge">open source · unofficial</span>
     <h1>Pakistan fuel prices, as an API</h1>
     <p class="sub">A free, public API for fuel prices in Pakistan, aggregated from PSO, Shell, and PakWheels. There's no official government API for this — so we built one.</p>
+    <p class="answer">In short: a free, no-key JSON API for current and historical petrol, diesel and LPG prices in Pakistan, updated from PSO, Shell and PakWheels every few hours.</p>
     <div class="updated-row">
       <span class="live-dot"></span>
-      Last updated: <strong id="last-updated">__LAST_UPDATED__</strong>
+      Last updated: <strong id="last-updated"><time datetime="__LAST_SCRAPE_ISO__">__LAST_UPDATED__</time></strong>
     </div>
   </header>
 
@@ -552,6 +614,28 @@
         Always confirm at the pump for anything time-sensitive.
       </p>
       <p>Source code: <a href="https://github.com/KashifKhn/fuel-api" target="_blank" rel="noopener">github.com/KashifKhn/fuel-api</a> — issues and PRs welcome.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <div class="info-card faq-card">
+      <h3>What is fuel.kashifkhan.dev?</h3>
+      <p>fuel.kashifkhan.dev is a free, unofficial JSON API that returns current and historical fuel prices in Pakistan — petrol, high-speed diesel, kerosene and LPG — aggregated from PSO, Shell and PakWheels. No API key is required.</p>
+      <h3>Is the fuel price API free?</h3>
+      <p>Yes. The API is free and open source under the MIT license. There is no API key, sign-up or paid tier.</p>
+      <h3>How often are prices updated?</h3>
+      <p>The scrapers run roughly every 6 hours. OGRA sets fuel prices on a biweekly cycle, so values usually change only a few times a month. A price hike can be pushed immediately via the admin refresh endpoint.</p>
+      <h3>Which fuel products and sources are covered?</h3>
+      <p>Petrol, high-speed diesel (HSD), kerosene, LPG and Octane+ where published. Sources are PSO, Shell Pakistan and PakWheels.</p>
+      <h3>What are the API rate limits?</h3>
+      <p>About 60 requests per minute per IP with a 30-request burst. When exceeded, the API returns HTTP 429 with a Retry-After header.</p>
+      <h3>How do I get historical fuel prices?</h3>
+      <p>Call GET /api/history with optional product and source filters and a days window (default 30, max 365), for example /api/history?product=hsd&amp;days=90.</p>
+      <h3>Where does the data come from, and is it official?</h3>
+      <p>It is scraped from public pages on psopk.com, shell.com.pk and pakwheels.com. It is independent and unofficial — not affiliated with OGRA, PSO, Shell or PakWheels.</p>
+      <h3>Can I self-host or contribute?</h3>
+      <p>Yes. The project is MIT-licensed at github.com/KashifKhn/fuel-api; issues and pull requests are welcome.</p>
     </div>
   </section>
 
